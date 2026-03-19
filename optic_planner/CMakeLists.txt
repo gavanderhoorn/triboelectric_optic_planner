@@ -9,8 +9,10 @@ set( CMAKE_MODULE_PATH    ${CMAKE_MODULE_PATH}
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++14")
 
 
-find_package(Cgl)
-find_package(Cbc)
+find_package(Cgl REQUIRED)
+find_package(Cbc REQUIRED)
+find_path(FLEX_INCLUDE_DIR FlexLexer.h)
+message(STATUS "FLEX_INCLUDE_DIR: ${FLEX_INCLUDE_DIR}")
 
 set(dependencies
     rclcpp
@@ -24,6 +26,7 @@ include_directories(
   ${optic_SOURCE_DIR}
   ${val_SOURCE_DIR}
   ${parsePDDL_SOURCE_DIR}
+  ${FLEX_INCLUDE_DIR}
 )
 
 find_program(BISON_EXECUTABLE bison)
@@ -59,7 +62,7 @@ add_custom_command(
        DEPENDS
         ${CMAKE_CURRENT_SOURCE_DIR}/${parsePDDL_SOURCE_DIR}/pddl+.yacc ${CMAKE_CURRENT_BINARY_DIR}/lex.yy.cc
        COMMAND
-        ${CMAKE_CURRENT_SOURCE_DIR}/${parsePDDL_SOURCE_DIR}/fixyywrap ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${parsePDDL_SOURCE_DIR}/
+        ${CMAKE_CURRENT_SOURCE_DIR}/${parsePDDL_SOURCE_DIR}/fixyywrap ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${parsePDDL_SOURCE_DIR}/ ${FLEX_INCLUDE_DIR}
 )
 
 

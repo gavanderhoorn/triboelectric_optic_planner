@@ -2,10 +2,11 @@
 
 $bindir = shift @ARGV;
 $srcdir = shift @ARGV;
+$incdir = shift @ARGV;
 
 system("sed -i 's/yyerror(char/yyerror(const char/' $bindir/pddl+.cpp");
 
-open IN, "g++ -E $srcdir/fixyywrap.cpp |";
+open IN, "g++ -I $incdir -E $srcdir/fixyywrap.cpp |";
 open OUT, "> $bindir/fixyywrap.h";
 
 while (<IN>) {
